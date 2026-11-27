@@ -1,5 +1,4 @@
 <div align="center">
-  <img src="logo.png" alt="BlurOut Logo" width="115" />
   <h1>BlurOut!</h1>
   <p><b>100% Local • Zero Uploads • Reversible AES-256 Image Redaction</b></p>
   <p><a href="https://blurout.blurout-app.workers.dev/"><b>Open BlurOut</b></a></p>
