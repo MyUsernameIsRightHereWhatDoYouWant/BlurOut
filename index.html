@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlurOut! — Local Redact & AES-256 Image Vault</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">BlurOut<span>!</span> <small>100% Local • Zero Uploads</small></div>
+    <div class="actions">
+      <label class="btn primary">
+        Open Image
+        <input type="file" id="fileInput" accept="image/*" hidden />
+      </label>
+      <label class="btn">
+        Unlock .blurout
+        <input type="file" id="decryptInput" accept=".blurout" hidden />
+      </label>
+      <button class="btn" id="undoBtn">Undo</button>
+      <button class="btn" id="resetBtn">Reset</button>
+      <button class="btn accent" id="exportPngBtn">Save PNG</button>
+      <button class="btn lock" id="encryptSaveBtn">Encrypt & Save (.blurout)</button>
+    </div>
+  </header>
+
+  <section class="toolbar">
+    <div class="group">
+      <span>Mode:</span>
+      <button class="mode-btn active" data-mode="blur">Gaussian Blur</button>
+      <button class="mode-btn" data-mode="pixel">Pixelate</button>
+      <button class="mode-btn" data-mode="black">Blackout Bar</button>
+    </div>
+    <div class="group">
+      <label>Intensity: <input type="range" id="intensity" min="6" max="48" value="20" /></label>
+    </div>
+    <div class="group">
+      <input type="password" id="vaultPass" placeholder="Vault password (for AES-256)..." />
+    </div>
+  </section>
+
+  <main class="workspace" id="dropZone">
+    <div class="placeholder" id="placeholder">
+      <h2>Drop an image here, paste (Ctrl+V), or click Open Image</h2>
+      <p>Drag rectangles over faces, usernames, or IPs. Export a clean PNG or lock it with AES-256-GCM.</p>
+    </div>
+    <canvas id="canvas"></canvas>
+  </main>
+
+  <footer class="statusbar" id="status">Ready. Nothing ever leaves your device.</footer>
+  <script src="main.js"></script>
+</body>
+</html>
